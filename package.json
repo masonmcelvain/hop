@@ -34,7 +34,7 @@
       "react-dom": "19.2.8",
       "react-feather": "2.0.10",
       "zod": "4.6.7",
-      "zustand": "5.0.14"
+      "zustand": "5.1.0"
    },
    "devDependencies": {
       "@babel/core": "7.29.13",
