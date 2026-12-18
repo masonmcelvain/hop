@@ -49,7 +49,7 @@
       "@typescript-eslint/eslint-plugin": "8.73.0",
       "@typescript-eslint/parser": "8.73.0",
       "concurrently": "10.0.7",
-      "dotenv": "17.4.2",
+      "dotenv": "18.0.10",
       "env-cmd": "10.1.0",
       "esbuild": "0.28.2",
       "eslint": "9.39.5",
