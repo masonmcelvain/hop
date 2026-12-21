@@ -2,39 +2,29 @@
    "name": "hop",
    "version": "1.1.16",
    "description": "An icon-first bookmark manager",
-   "main": "src/public/index.tsx",
+   "main": "src/popup/popup.tsx",
    "packageManager": "pnpm@11.29.1",
    "engines": {
       "node": "24.24.0"
    },
    "scripts": {
-      "dev:chrome": "env-cmd -e dev-chrome ./build.ts",
-      "dev:firefox": "env-cmd -e dev-firefox ./build.ts",
-      "preview:firefox": "env-cmd -e preview-firefox web-ext run",
-      "build": "conc \"pnpm build:chrome\" \"pnpm build:firefox\"",
-      "build:chrome": "env-cmd -e prod-chrome ./build.ts",
-      "build:firefox": "env-cmd -e prod-firefox ./build.ts",
+      "dev:chrome": "node build.mts chrome --watch",
+      "dev:firefox": "node build.mts firefox --watch",
+      "preview:firefox": "web-ext run",
+      "build": "node build.mts",
+      "build:chrome": "node build.mts chrome",
+      "build:firefox": "node build.mts firefox",
       "lint": "eslint .",
       "lint:fix": "eslint --fix .",
       "format": "prettier --write './**/*.{js,jsx,ts,tsx,css,md,json}'",
       "prepare": "husky",
       "test": "playwright test",
-      "type-check": "tsc --project src/ --noEmit & tsc --project tests/ --noEmit & wait"
+      "type-check": "tsc --project src/ --noEmit && tsc --project tests/ --noEmit"
    },
    "author": "Mason McElvain",
    "license": "MIT",
    "dependencies": {
-      "@chakra-ui/react": "2.10.10",
-      "@emotion/react": "11.14.0",
-      "@emotion/styled": "11.14.1",
-      "framer-motion": "11.18.2",
-      "react": "19.3.1",
-      "react-dnd": "16.0.1",
-      "react-dnd-html5-backend": "16.0.1",
-      "react-dom": "19.3.1",
-      "react-feather": "2.0.10",
-      "zod": "4.6.7",
-      "zustand": "5.1.0"
+      "preact": "11.3.0"
    },
    "devDependencies": {
       "@babel/core": "7.29.19",
@@ -42,30 +32,30 @@
       "@eslint/eslintrc": "3.3.7",
       "@eslint/js": "9.39.5",
       "@playwright/test": "1.66.0",
+      "@types/chrome": "0.3.10",
       "@types/node": "24.19.5",
-      "@types/react": "19.3.3",
-      "@types/react-dom": "19.3.0",
-      "@types/webextension-polyfill": "0.12.6",
       "@typescript-eslint/eslint-plugin": "8.75.0",
       "@typescript-eslint/parser": "8.75.0",
-      "concurrently": "10.1.0",
-      "dotenv": "17.4.2",
-      "env-cmd": "10.1.0",
       "esbuild": "0.28.2",
       "eslint": "9.39.5",
       "eslint-config-prettier": "10.2.0",
-      "eslint-plugin-react": "7.37.5",
       "eslint-plugin-react-hooks": "6.1.1",
       "globals": "17.15.0",
       "husky": "9.1.7",
       "lint-staged": "17.7.0",
       "prettier": "3.10.2",
-      "ts-node": "10.9.2",
       "typescript": "5.9.3",
-      "web-ext": "9.4.0",
-      "webextension-polyfill": "0.12.0"
+      "web-ext": "9.4.0"
    },
    "lint-staged": {
       "*": "prettier --write --ignore-unknown"
+   },
+   "webExt": {
+      "sourceDir": "dist/firefox",
+      "run": {
+         "firefoxProfile": "tmp-web-ext-profile",
+         "profileCreateIfMissing": true,
+         "keepProfileChanges": false
+      }
    }
 }

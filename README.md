@@ -50,7 +50,14 @@ If there's an issue you'd like to tackle, please fork this repository, make your
 
 ### Environment Variables
 
-- No additional environment variables are need to develop or build the app. Should you need to add or override any though, place them in a `.env` file and they will be automatically loaded into package scripts.
+- No environment variables are needed to develop or build the app.
+- `pnpm preview:firefox` runs [web-ext](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/), configured by the `webExt` key in `package.json`. It reads `WEB_EXT_*` variables, for example `WEB_EXT_FIREFOX=nightly pnpm preview:firefox`.
+
+### Project structure
+
+- The popup is built with [Preact](https://preactjs.com) and plain CSS, bundled by [esbuild](https://esbuild.github.io) from `build.mts`.
+- `src/manifest.json` is shared by both browsers; `build.mts` adds the browser-specific keys and the version from `package.json`.
+- All state is stored under one `HOP_STATE` key in `storage.local`. See `src/lib/storage.ts` for the format and the migration from the previous one.
 
 ### Running tests
 
