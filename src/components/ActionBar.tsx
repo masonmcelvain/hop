@@ -1,60 +1,54 @@
-import {
-   ButtonGroup,
-   Divider,
-   IconButton,
-   Tooltip,
-   useColorMode,
-   useColorModeValue,
-} from "@chakra-ui/react";
-import { setStoredColorMode } from "@lib/webextension";
-import * as React from "react";
-import { Edit, Moon, Plus, Sun } from "react-feather";
+import type { Theme } from "../lib/links";
+import { EditIcon, MoonIcon, PlusIcon, SunIcon } from "./icons";
 
 type ActionBarProps = {
-   toggleEditMode: () => void;
-   onLinkEditModalOpen: () => void;
+   theme: Theme;
+   isEditMode: boolean;
+   onToggleEditMode: () => void;
+   onCreate: () => void;
+   onToggleTheme: () => void;
 };
 
-export default function ActionBar({
-   toggleEditMode,
-   onLinkEditModalOpen,
+export function ActionBar({
+   theme,
+   isEditMode,
+   onToggleEditMode,
+   onCreate,
+   onToggleTheme,
 }: ActionBarProps) {
-   const { colorMode, toggleColorMode } = useColorMode();
-
-   const onColorModeClick = React.useCallback(() => {
-      setStoredColorMode(colorMode === "light" ? "dark" : "light");
-      toggleColorMode();
-   }, [colorMode, toggleColorMode]);
-
    return (
       <>
-         <Divider />
-         <ButtonGroup variant="ghost" spacing={2}>
-            <Tooltip label="Edit links (e)" openDelay={750}>
-               <IconButton
-                  aria-label="Edit links"
-                  icon={<Edit size={24} />}
-                  onClick={toggleEditMode}
-               />
-            </Tooltip>
-            <Tooltip label="Create new link (n)" openDelay={750}>
-               <IconButton
-                  aria-label="Create new link"
-                  icon={<Plus size={32} />}
-                  onClick={onLinkEditModalOpen}
-               />
-            </Tooltip>
-            <Tooltip label="Toggle color mode" openDelay={750}>
-               <IconButton
-                  aria-label="Toggle color mode"
-                  icon={useColorModeValue(
-                     <Moon size={24} />,
-                     <Sun size={24} />,
-                  )}
-                  onClick={onColorModeClick}
-               />
-            </Tooltip>
-         </ButtonGroup>
+         <hr class="divider" />
+         <div class="action-bar">
+            <button
+               type="button"
+               class="icon-button"
+               aria-label="Edit links"
+               aria-pressed={isEditMode}
+               title="Edit links (e)"
+               onClick={onToggleEditMode}
+            >
+               <EditIcon />
+            </button>
+            <button
+               type="button"
+               class="icon-button"
+               aria-label="Create new link"
+               title="Create new link (n)"
+               onClick={onCreate}
+            >
+               <PlusIcon size={32} />
+            </button>
+            <button
+               type="button"
+               class="icon-button"
+               aria-label="Toggle color mode"
+               title="Toggle color mode"
+               onClick={onToggleTheme}
+            >
+               {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+            </button>
+         </div>
       </>
    );
 }

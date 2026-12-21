@@ -1,5 +1,4 @@
 import { fixupConfigRules, fixupPluginRules } from "@eslint/compat";
-import react from "eslint-plugin-react";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import globals from "globals";
 import tsParser from "@typescript-eslint/parser";
@@ -23,7 +22,6 @@ export default [
    ...fixupConfigRules(
       compat.extends(
          "eslint:recommended",
-         "plugin:react/recommended",
          "plugin:react-hooks/recommended-legacy",
          "plugin:@typescript-eslint/recommended",
          "prettier",
@@ -31,7 +29,6 @@ export default [
    ),
    {
       plugins: {
-         react: fixupPluginRules(react),
          "@typescript-eslint": fixupPluginRules(typescriptEslint),
       },
 
@@ -42,12 +39,6 @@ export default [
          },
 
          parser: tsParser,
-      },
-
-      settings: {
-         react: {
-            version: "detect",
-         },
       },
 
       rules: {

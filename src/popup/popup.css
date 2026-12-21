@@ -1,0 +1,374 @@
+:root {
+   color-scheme: dark;
+   --bg: #1a202c;
+   --surface: #2d3748;
+   --text: rgba(255, 255, 255, 0.92);
+   --text-muted: rgba(255, 255, 255, 0.64);
+   --border: rgba(255, 255, 255, 0.16);
+   --border-hover: rgba(255, 255, 255, 0.24);
+   --hover: rgba(255, 255, 255, 0.08);
+   --active: rgba(255, 255, 255, 0.16);
+   --button: rgba(255, 255, 255, 0.08);
+   --button-hover: rgba(255, 255, 255, 0.16);
+   --focus: #63b3ed;
+   --danger: #fc8181;
+   --danger-hover: rgba(254, 178, 178, 0.12);
+   --backdrop: rgba(0, 0, 0, 0.48);
+   --radius: 6px;
+}
+
+:root[data-theme="light"] {
+   color-scheme: light;
+   --bg: #fff;
+   --surface: #fff;
+   --text: #1a202c;
+   --text-muted: #4a5568;
+   --border: #e2e8f0;
+   --border-hover: #cbd5e0;
+   --hover: #edf2f7;
+   --active: #e2e8f0;
+   --button: #edf2f7;
+   --button-hover: #e2e8f0;
+   --focus: #3182ce;
+   --danger: #e53e3e;
+   --danger-hover: #fff5f5;
+}
+
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+}
+
+html,
+body {
+   width: 318px;
+   height: 436px;
+   overflow-x: hidden;
+   background: var(--bg);
+   color: var(--text);
+   font:
+      16px/1.5 -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Helvetica,
+      Arial,
+      sans-serif;
+}
+
+button,
+input {
+   font: inherit;
+   color: inherit;
+}
+
+:focus-visible {
+   outline: 3px solid rgba(66, 153, 225, 0.6);
+   outline-offset: 0;
+}
+
+.page {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 8px;
+   padding: 8px;
+}
+
+.error {
+   padding: 8px 12px;
+   background: var(--danger);
+   color: #fff;
+   font-size: 14px;
+}
+
+/* Grid of links */
+
+.grid {
+   display: grid;
+   grid-template-columns: repeat(3, 90px);
+}
+
+.cell {
+   position: relative;
+   display: flex;
+   justify-content: center;
+   width: 90px;
+   height: 90px;
+}
+
+.card {
+   position: absolute;
+   top: 0;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 8px;
+   width: 92%;
+   min-height: 92%;
+   padding: 16px 4px 8px;
+   border-radius: var(--radius);
+   color: inherit;
+   font-size: 14px;
+   font-weight: 600;
+   line-height: 1.2;
+   text-decoration: none;
+   user-select: none;
+   -webkit-user-drag: none;
+}
+
+.card:hover {
+   z-index: 1;
+   background: var(--hover);
+}
+
+.card:active {
+   background: var(--active);
+}
+
+.card[aria-disabled] {
+   opacity: 0.4;
+   cursor: not-allowed;
+}
+
+.card[aria-disabled]:hover {
+   background: none;
+}
+
+.card.placeholder {
+   opacity: 0.25;
+}
+
+.grid.is-dragging,
+.grid.is-dragging .card {
+   cursor: grabbing;
+}
+
+.grid.is-dragging .card:hover {
+   background: none;
+}
+
+.drag-ghost {
+   position: fixed;
+   z-index: 10;
+   min-height: 0;
+   height: 82px;
+   background: var(--surface);
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+   pointer-events: none;
+}
+
+.card img {
+   width: 32px;
+   height: 32px;
+   object-fit: contain;
+}
+
+.placeholder-image {
+   display: flex;
+   opacity: 0.5;
+}
+
+.card-name {
+   max-width: 100%;
+   overflow: hidden;
+   text-align: center;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+   overflow-wrap: anywhere;
+}
+
+.card:hover .card-name {
+   white-space: normal;
+}
+
+.cell-actions {
+   position: absolute;
+   top: 0;
+   left: 0;
+   z-index: 2;
+   display: flex;
+   flex-direction: column;
+   gap: 1px;
+}
+
+/* Buttons */
+
+.icon-button {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 40px;
+   height: 40px;
+   border: 0;
+   border-radius: var(--radius);
+   background: none;
+   cursor: pointer;
+}
+
+.icon-button:hover,
+.icon-button[aria-pressed="true"] {
+   background: var(--hover);
+}
+
+.icon-button:active {
+   background: var(--active);
+}
+
+.icon-button.small {
+   width: 24px;
+   height: 24px;
+   border-radius: 4px;
+}
+
+.icon-button.danger {
+   color: var(--danger);
+}
+
+.icon-button.danger:hover {
+   background: var(--danger-hover);
+}
+
+.divider {
+   width: 100%;
+   border: 0;
+   border-bottom: 1px solid var(--border);
+   opacity: 0.6;
+}
+
+.action-bar {
+   display: flex;
+   gap: 8px;
+}
+
+/* Link dialog */
+
+.dialog {
+   width: 100%;
+   max-width: none;
+   height: 100%;
+   max-height: none;
+   border: 0;
+   background: var(--surface);
+   color: inherit;
+}
+
+.dialog::backdrop {
+   background: var(--backdrop);
+}
+
+.link-form {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   padding: 0 24px 16px;
+}
+
+.dialog-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 16px 0;
+}
+
+.dialog-header h1 {
+   font-size: 20px;
+   font-weight: 600;
+}
+
+.dialog-header .icon-button {
+   width: 32px;
+   height: 32px;
+   margin-right: -12px;
+}
+
+.field {
+   display: flex;
+   flex-direction: column;
+}
+
+.field-label {
+   margin-bottom: 8px;
+   font-weight: 500;
+}
+
+.required {
+   color: var(--danger);
+}
+
+.field input {
+   width: 100%;
+   height: 40px;
+   padding: 0 16px;
+   border: 1px solid var(--border);
+   border-radius: var(--radius);
+   background: transparent;
+   outline: none;
+}
+
+.field input:hover {
+   border-color: var(--border-hover);
+}
+
+.field input:focus {
+   border-color: var(--focus);
+   box-shadow: 0 0 0 1px var(--focus);
+}
+
+.field input[aria-invalid="true"] {
+   border-color: var(--danger);
+   box-shadow: 0 0 0 1px var(--danger);
+}
+
+.field input::placeholder {
+   color: var(--text-muted);
+}
+
+.input-with-counter {
+   position: relative;
+   display: flex;
+}
+
+.input-with-counter input {
+   padding-right: 48px;
+}
+
+.counter {
+   position: absolute;
+   top: 0;
+   right: 0;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: 48px;
+   height: 40px;
+   font-size: 12px;
+   pointer-events: none;
+}
+
+.field-error {
+   margin-top: 8px;
+   color: var(--danger);
+   font-size: 14px;
+}
+
+.submit-button {
+   height: 40px;
+   margin-top: 16px;
+   border: 0;
+   border-radius: var(--radius);
+   background: var(--button);
+   font-weight: 600;
+   cursor: pointer;
+}
+
+.submit-button:hover:not(:disabled) {
+   background: var(--button-hover);
+}
+
+.submit-button:disabled {
+   opacity: 0.4;
+   cursor: not-allowed;
+}
