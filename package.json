@@ -45,7 +45,7 @@
       "lint-staged": "17.7.0",
       "prettier": "3.10.2",
       "typescript": "5.9.3",
-      "web-ext": "9.4.0"
+      "web-ext": "10.10.0"
    },
    "lint-staged": {
       "*": "prettier --write --ignore-unknown"
