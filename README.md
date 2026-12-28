@@ -40,7 +40,6 @@ If there's an issue you'd like to tackle, please fork this repository, make your
    - Check the box next to Developer Mode.
    - Click Load Unpacked Extension and select the `dist/chrome` directory in the top level directory of this repository.
 - Special Firefox instructions:
-   - You can preview the extension with `pnpm preview:firefox`.
    - To install the extension manually:
       - Visit `about:debugging#/runtime/this-firefox`.
       - Click "Load Temporary Add-on..."
@@ -51,7 +50,6 @@ If there's an issue you'd like to tackle, please fork this repository, make your
 ### Environment Variables
 
 - No environment variables are needed to develop or build the app.
-- `pnpm preview:firefox` runs [web-ext](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/), configured by the `webExt` key in `package.json`. It reads `WEB_EXT_*` variables, for example `WEB_EXT_FIREFOX=nightly pnpm preview:firefox`.
 
 ### Project structure
 

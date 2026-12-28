@@ -3,7 +3,7 @@ name: Lint
 on: push
 
 jobs:
-  eslint:
+  oxlint:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -16,5 +16,5 @@ jobs:
         run: corepack enable && corepack prepare pnpm@latest --activate
       - name: Install workspaces
         run: pnpm install
-      - name: Run ESLint
+      - name: Run Oxlint
         run: pnpm lint

@@ -4,4 +4,3 @@
 **/.hg
 **/node_modules
 **/dist
-**/tmp-*
