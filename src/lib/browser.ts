@@ -31,8 +31,8 @@ export async function openInNewTab(url: string): Promise<void> {
 /** Opens `url` in the current tab, or in a background tab if `inNewTab`. */
 export function followLink(url: string, inNewTab: boolean): void {
    if (inNewTab) {
-      openInNewTab(url);
+      void openInNewTab(url);
    } else {
-      navigateCurrentTab(url);
+      void navigateCurrentTab(url);
    }
 }

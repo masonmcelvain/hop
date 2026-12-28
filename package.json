@@ -10,12 +10,11 @@
    "scripts": {
       "dev:chrome": "node build.mts chrome --watch",
       "dev:firefox": "node build.mts firefox --watch",
-      "preview:firefox": "web-ext run",
       "build": "node build.mts",
       "build:chrome": "node build.mts chrome",
       "build:firefox": "node build.mts firefox",
-      "lint": "eslint .",
-      "lint:fix": "eslint --fix .",
+      "lint": "oxlint --deny-warnings",
+      "lint:fix": "oxlint --fix",
       "format": "prettier --write './**/*.{js,jsx,ts,tsx,css,md,json}'",
       "prepare": "husky",
       "test": "playwright test",
@@ -27,35 +26,18 @@
       "preact": "11.3.0"
    },
    "devDependencies": {
-      "@babel/core": "7.29.21",
-      "@eslint/compat": "2.1.1",
-      "@eslint/eslintrc": "3.3.7",
-      "@eslint/js": "9.39.5",
       "@playwright/test": "1.66.1",
       "@types/chrome": "0.3.10",
       "@types/node": "26.6.12",
-      "@typescript-eslint/eslint-plugin": "8.76.0",
-      "@typescript-eslint/parser": "8.76.0",
       "esbuild": "0.28.2",
-      "eslint": "9.39.5",
-      "eslint-config-prettier": "10.2.0",
-      "eslint-plugin-react-hooks": "6.1.1",
-      "globals": "17.15.0",
       "husky": "9.1.7",
       "lint-staged": "17.7.1",
+      "oxlint": "1.98.0",
+      "oxlint-tsgolint": "7.1.2000",
       "prettier": "3.10.3",
-      "typescript": "5.9.3",
-      "web-ext": "9.4.0"
+      "typescript": "7.1.2"
    },
    "lint-staged": {
       "*": "prettier --write --ignore-unknown"
-   },
-   "webExt": {
-      "sourceDir": "dist/firefox",
-      "run": {
-         "firefoxProfile": "tmp-web-ext-profile",
-         "profileCreateIfMissing": true,
-         "keepProfileChanges": false
-      }
    }
 }

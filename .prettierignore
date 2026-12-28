@@ -4,4 +4,4 @@
 **/.hg
 **/node_modules
 **/dist
-**/tmp-*
+pnpm-*.yaml

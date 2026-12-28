@@ -35,7 +35,7 @@ export function App() {
 
    // Read the current tab now, so the new link form opens already filled in.
    useLayoutEffect(() => {
-      newLinkDraft();
+      void newLinkDraft();
    }, []);
 
    useLayoutEffect(() => {
@@ -61,7 +61,7 @@ export function App() {
             setIsEditMode((editMode) => !editMode);
          } else if (event.key === "n" && !withModifier) {
             event.preventDefault();
-            createLink();
+            void createLink();
          } else if (/^[1-9]$/.test(event.key)) {
             const link = links[Number(event.key) - 1];
             if (!link) return;

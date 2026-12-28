@@ -1,0 +1,48 @@
+{
+   "$schema": "./node_modules/oxlint/configuration_schema.json",
+   "plugins": [
+      "eslint",
+      "typescript",
+      "unicorn",
+      "oxc",
+      "import",
+      "react",
+      "jsx-a11y"
+   ],
+   "categories": {
+      "correctness": "error"
+   },
+   "options": {
+      "typeAware": true
+   },
+   "env": {
+      "browser": true,
+      "node": true
+   },
+   "rules": {
+      "eslint/no-unused-vars": [
+         "error",
+         {
+            "argsIgnorePattern": "^_",
+            "varsIgnorePattern": "^_",
+            "caughtErrorsIgnorePattern": "^_"
+         }
+      ],
+      "react/rules-of-hooks": "error",
+
+      // React Compiler rules. Hop uses Preact without the compiler, and writes
+      // to refs during render so event listeners never see stale state.
+      "react/immutability": "off",
+      "react/refs": "off"
+   },
+   "overrides": [
+      {
+         "files": ["tests/**"],
+         "rules": {
+            // Playwright fixtures must destructure their first argument.
+            // https://github.com/microsoft/playwright/issues/8798
+            "eslint/no-empty-pattern": "off"
+         }
+      }
+   ]
+}

@@ -47,7 +47,9 @@ const isWatch = args.includes("--watch");
 const requested = args.filter((arg) => !arg.startsWith("--"));
 for (const target of requested) {
    if (!TARGETS.includes(target as Target)) {
-      throw new Error(`Unknown target "${target}", expected one of ${TARGETS}`);
+      throw new Error(
+         `Unknown target "${target}", expected one of ${TARGETS.join(", ")}`,
+      );
    }
 }
 const targets = requested.length ? (requested as Target[]) : [...TARGETS];
